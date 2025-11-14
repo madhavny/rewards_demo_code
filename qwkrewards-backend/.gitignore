@@ -1,0 +1,20 @@
+node_modules
+.env
+desktop.ini
+.DS_Store
+npm-debug.log*
+
+# Database dumps - NEVER commit these
+*.sql
+*.dump
+*_DB
+*_DB.sql
+backup*
+devbasiq360*
+
+# Log files - contain sensitive data
+logs/
+*.log
+
+# Firebase credentials
+shared/fcmToken/firebase-service-account.json

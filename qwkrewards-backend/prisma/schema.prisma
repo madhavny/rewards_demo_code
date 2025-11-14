@@ -1,0 +1,1073 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AppVersion {
+  id              Int    @id @default(autoincrement())
+  org_id          Int
+  appVersion      String @map("app_version") @db.VarChar(10)
+  iosVersion      String @map("ios_version") @db.VarChar(10)
+  app_version_new String @db.VarChar(10)
+  ios_version_new String @db.VarChar(10)
+  playConsoleFlag Int    @map("play_console_flag")
+  updateFlag      Int    @map("update_flag")
+  splashImage     String @map("splash_image") @db.VarChar(100)
+
+  @@index([org_id], map: "org_id")
+  @@map("app_version")
+}
+
+model AboutMaster {
+  id                Int      @id @default(autoincrement())
+  org_id            Int
+  dateCreated       DateTime @map("date_created") @db.DateTime(0)
+  createdBy         Int      @map("created_by")
+  createdByName     String   @map("created_by_name") @db.VarChar(30)
+  aboutUs           String   @map("about_us") @db.Text
+  profileImg        String   @map("profile_img") @db.VarChar(100)
+  lastUpdatedOn     DateTime @map("last_updated_on") @db.DateTime(0)
+  lastUpdatedBy     Int      @map("last_updated_by")
+  lastUpdatedByName String   @map("last_updated_by_name") @db.VarChar(50)
+  del               Boolean  @db.Bit(1)
+
+  @@index([org_id], map: "org_id")
+  @@map("about_master")
+}
+
+model AbqPostalMaster {
+  id                 Int     @id @default(autoincrement())
+  stateName          String  @map("state_name") @db.VarChar(150)
+  districtName       String  @map("district_name") @db.VarChar(150)
+  city               String? @db.VarChar(100)
+  area               String? @db.VarChar(100)
+  pincode            Int?
+  bonusFlag          Int     @map("bonus_flag")
+  del                Boolean @db.Bit(1)
+  download           Int
+  reportDistrictFlag Int     @map("report_district_flag")
+  zones              String  @db.VarChar(300)
+
+  @@index([pincode], map: "pincode")
+  @@index([stateName], map: "state_name")
+  @@map("abq_postal_master")
+}
+
+model AbqStateRegion {
+  id        Int     @id @default(autoincrement())
+  stateName String  @map("state_name") @db.VarChar(150)
+  region    String  @db.VarChar(150)
+  del       Boolean @db.Bit(1)
+  download  Int
+
+  @@map("abq_state_region")
+}
+
+model AssignUserModule {
+  id              Int       @id @default(autoincrement())
+  org_id          Int       @default(0)
+  dateCreated     DateTime? @map("date_created") @db.DateTime(0)
+  sfaUserId       Int       @default(0) @map("sfa_user_id")
+  moduleId        Int       @default(0) @map("module_id")
+  moduleName      String?   @map("module_name") @db.VarChar(200)
+  add             String?   @db.VarChar(10)
+  view            String?   @db.VarChar(10)
+  edit            String?   @db.VarChar(10)
+  import          String?   @db.VarChar(10)
+  export          String?   @db.VarChar(10)
+  delete          String?   @db.VarChar(10)
+  approval        String?   @db.VarChar(10)
+  lastUpdatedBy   Int       @default(0) @map("last_updated_by")
+  lastUpdatedName String?   @map("last_updated_name") @db.VarChar(50)
+  lastUpdated     DateTime? @map("last_updated") @db.DateTime(0)
+  del             Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+
+  @@index([sfaUserId], map: "user_id")
+  @@index([org_id], map: "org_id")
+  @@map("assign_user_module")
+}
+
+model InfluencerCustomer {
+  id               Int       @id @default(autoincrement())
+  orgId            Int       @default(0) @map("org_id")
+  dateCreated      DateTime? @map("date_created") @db.DateTime(0)
+  createdBy        Int       @default(0) @map("created_by")
+  createdByType    String?   @map("created_by_type") @db.VarChar(20)
+  type             Int       @default(0)
+  influencerType   String?   @map("influencer_type") @db.VarChar(50)
+  companyName      String?   @map("company_name") @db.VarChar(100)
+  name             String?   @db.VarChar(250)
+  mobileNo         String?   @map("mobile_no") @db.VarChar(12)
+  supportContactNo String?   @db.Text
+  uniqueId         String?   @map("unique_id") @db.VarChar(55)
+  country          String?   @db.VarChar(100)
+  state            String?   @db.VarChar(150)
+  district         String?   @db.VarChar(150)
+  city             String?   @db.VarChar(150)
+  pincode          String?   @db.VarChar(10)
+  lat              String?   @db.VarChar(50)
+  lng              String?   @db.VarChar(50)
+  address          String?   @db.Text
+  profile          String?   @db.Text
+  lastScanDate     DateTime? @map("last_scan_date") @db.DateTime(0)
+  totalEarnings    Float?    @default(0) @db.Float
+  totalScan        Int       @default(0)
+  totalStockIn     Int       @default(0)
+  totalStockOut    Int       @default(0)
+  status           String?   @db.VarChar(30)
+  area             String?   @db.VarChar(400)
+  rejectReason     String?   @map("reject_reason") @db.VarChar(100)
+  loginStatus      Boolean   @default(dbgenerated("b'0'")) @map("login_status") @db.Bit(1)
+  statusChangeDate DateTime? @map("status_change_date") @db.DateTime(0)
+  statusChangeBy   Int?      @map("status_change_by")
+  firstLogin       DateTime? @map("first_login") @db.DateTime(0)
+  latestLogin      DateTime? @map("latest_login") @db.DateTime(0)
+  testUserFlag     Boolean   @default(dbgenerated("b'0'")) @map("test_user_flag") @db.Bit(1)
+  download         Int       @default(0)
+  lastUpdatedBy    String?   @map("last_updated_by") @db.VarChar(300)
+  lastUpdatedOn    DateTime? @map("last_updated_on") @db.DateTime(0)
+  upiId            String?   @map("upi_id") @db.VarChar(100)
+  verifiedFlag     Int       @default(0)
+  del              Int       @default(0) @db.TinyInt
+
+  @@index([del], map: "del")
+  @@index([district, city, loginStatus, latestLogin], map: "district")
+  @@index([download], map: "download")
+  @@index([influencerType, status], map: "influencer_type")
+  @@index([mobileNo], map: "mobile")
+  @@index([orgId], map: "org_id")
+  @@index([state], map: "state")
+  @@index([status], map: "status")
+  @@index([type], map: "type")
+  @@index([uniqueId], map: "unique_id")
+  @@index([verifiedFlag], map: "verifiedFlag")
+  @@map("influencer_customer")
+}
+
+model OfferCoupon {
+  id                   Int       @id @default(autoincrement())
+  org_id               Int       @default(0)
+  dateCreated          DateTime? @map("date_created") @db.DateTime(0)
+  createdBy            Int       @default(0) @map("created_by")
+  createdByName        String?   @map("created_by_name") @db.VarChar(50)
+  couponCode           String?   @map("coupon_code") @db.VarChar(100)
+  link_coupon_code     String?   @db.VarChar(199)
+  serial_no            String?   @db.VarChar(119)
+  status               Int?      @default(0)
+  couponMasterId       Int       @default(0) @map("coupon_master_id")
+  pointCategoryName    String?   @map("point_category_name") @db.VarChar(100)
+  pointCategoryId      Int       @default(0) @map("point_category_id")
+  inf_point            Int       @default(0)
+  productId            Int       @default(0) @map("product_id")
+  productDetail        String?   @map("product_detail") @db.Text
+  productQty           String?   @map("product_qty") @db.VarChar(50)
+  productMrp           Int       @default(0) @map("product_mrp")
+  couponType           String?   @map("coupon_type") @db.VarChar(20)
+  couponTypeId         Int       @default(0) @map("coupon_type_id")
+  remark               String?   @db.Text
+  offerCouponHistoryId Int       @default(0) @map("offer_coupon_history_id")
+  download             Int       @default(0)
+  scannedFlag          Int       @default(0)
+  stockInFlag          Int       @default(0)
+  ssStockOutFlag       Int       @default(0)
+  factoryStockOutFlag  Int       @default(0)
+  del                  Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+  deleted_date         DateTime? @db.DateTime(0)
+  deleted_by           String?   @db.VarChar(50)
+  couponGrandMasterId  Int       @default(0) @map("couponGrandMasterId")
+
+  @@index([dateCreated], map: "date_created")
+  @@index([del], map: "del")
+  @@index([download], map: "download")
+  @@index([productId], map: "product_id")
+  @@index([status], map: "status")
+  @@index([serial_no], map: "serial_no")
+  @@index([couponType], map: "coupon_type")
+  @@index([couponTypeId], map: "coupon_type_id")
+  @@index([scannedFlag, stockInFlag, ssStockOutFlag, factoryStockOutFlag], map: "scannedFlag")
+  @@fulltext([couponCode], map: "coupon_code")
+  @@map("offer_coupon")
+}
+
+model MasterCategory {
+  id                   Int       @id @default(autoincrement())
+  org_id               Int       @default(0)
+  dateCreated          DateTime? @map("date_created") @db.Date
+  createdBy            Int       @default(0) @map("created_by")
+  createdByName        String?   @map("created_by_name") @db.VarChar(50)
+  category             String?   @db.VarChar(100)
+  image                String?   @db.LongText
+  status               Int       @default(0)
+  gst                  Int       @default(0)
+  itmsGrpCod           String?   @db.VarChar(100)
+  projectDiscount      Float     @default(0) @map("project_discount") @db.Float
+  distributorDiscount  Float     @default(0) @map("distributor_discount") @db.Float
+  directDealerDiscount Float     @default(0) @map("direct_dealer_discount") @db.Float
+  retailerDiscount     Float     @default(0) @map("retailer_discount") @db.Float
+  insertFrom           String?   @map("insertFrom") @db.VarChar(50)
+  lastUpdateBy         Int       @default(0) @map("last_update_by")
+  lastUpdateDate       DateTime? @map("last_update_date") @db.DateTime(0)
+  lastUpdatedByName    String?   @map("last_updated_by_name") @db.VarChar(200)
+  download             Int       @default(0)
+  seq                  Int       @default(0)
+  del                  Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+
+  @@index([category], map: "category")
+  @@index([del], map: "del")
+  @@index([org_id], map: "org_id")
+  @@index([status], map: "status")
+  @@map("master_category")
+}
+
+model MasterProduct {
+  id                      Int       @id @default(autoincrement())
+  org_id                  Int       @default(0)
+  dateCreated             DateTime? @map("date_created") @db.DateTime(0)
+  createdBy               Int       @default(0) @map("created_by")
+  createdByName           String?   @map("created_by_name") @db.VarChar(20)
+  categoryId              Int       @default(0) @map("category_id")
+  subCategoryId           Int       @default(0) @map("sub_category_id")
+  productCode             String?   @map("product_code") @db.VarChar(200)
+  pointCategoryId         Int       @default(0) @map("point_category_id")
+  pointCategoryName       String?   @map("point_category_name") @db.VarChar(50)
+  productGrouping         String?   @map("product_grouping") @db.VarChar(50)
+  description             String?   @db.Text
+  productName             String?   @map("product_name") @db.VarChar(200)
+  uom                     String?   @db.VarChar(20)
+  status                  Int       @default(0)
+  smallPackingSize        Int       @default(0) @map("small_packing_size")
+  masterPackingSize       Int       @default(0) @map("master_packing_size")
+  smallPackingSizeUom     String?   @map("small_packing_size_uom") @db.VarChar(400)
+  masterPackingSizeUom    String?   @map("master_packing_size_uom") @db.VarChar(400)
+  qty                     Float     @default(0) @db.Float
+  couponGenSize           Int       @default(0)
+  mrp                     Float     @default(0) @db.Float
+  netPrice                Float     @default(0) @map("net_price") @db.Float
+  productScan             String?   @map("product_scan") @db.VarChar(50)
+  offerName               String?   @map("offer_name") @db.VarChar(100)
+  offerGroup              String?   @map("offer_group") @db.VarChar(100)
+  appOrderFlag            Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+  brand                   String?   @db.VarChar(255)
+  color                   String?   @db.VarChar(100)
+  boxWOItem               Int       @default(0)
+  assignUnit              Int       @default(0) @map("assign_unit")
+  insertFrom              String?   @db.VarChar(50)
+  lastUpdateBy            Int       @default(0) @map("last_update_by")
+  lastUpdatedByName       String?   @map("last_updated_by_name") @db.VarChar(100)
+  lastUpdateDate          DateTime? @map("last_update_date") @db.DateTime(0)
+  download                Int       @default(0)
+  View                    Int       @default(0)
+  del                     Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+  updateByIntegrationDate DateTime? @map("updateByIntegrationDate") @db.DateTime(0)
+  feature                 String?   @db.VarChar(5)
+  hsnCode                 String?   @map("hsn_code") @db.VarChar(100)
+  stock                   Int       @default(0)
+  productSize             String?   @map("product_size") @db.VarChar(100)
+  productThickness        String?   @map("product_thickness") @db.VarChar(100)
+  sizes                   String?   @db.Text
+  manual_point_assign     String?   @db.VarChar(50)
+  thickness_inch          String?   @db.VarChar(100)
+  dimesion_inch           String?   @db.VarChar(100)
+  thickness_mm            String?   @db.VarChar(100)
+
+  @@index([del], map: "del")
+  @@index([download], map: "download")
+  @@index([productCode], map: "product_code")
+  @@index([categoryId], map: "segment_id")
+  @@index([status], map: "status")
+  @@map("master_product")
+}
+
+model MasterProductImages {
+  id                Int      @id @default(autoincrement())
+  org_id            Int
+  dateCreated       DateTime @map("date_created") @db.DateTime(0)
+  createdBy         Int      @map("created_by")
+  createdByName     String   @map("created_by_name") @db.VarChar(20)
+  productId         Int      @map("product_id")
+  image             String   @db.VarChar(50)
+  lastUpdatedBy     Int      @map("last_updated_by")
+  lastUpdatedByName String   @map("last_updated_by_name") @db.VarChar(20)
+  lastUpdatedOn     DateTime @map("last_updated_on") @db.DateTime(0)
+  del               Int
+
+  @@index([org_id], map: "org_id")
+  @@index([productId], map: "product_id")
+  @@map("master_product_images")
+}
+
+model PointCategoryMaster {
+  id                Int       @unique(map: "id") @default(autoincrement())
+  org_id            Int       @default(0)
+  dateCreated       DateTime? @map("date_created") @db.DateTime(0)
+  createdBy         Int       @default(0) @map("created_by")
+  createdByName     String?   @map("created_by_name") @db.VarChar(30)
+  pointType         String?   @map("point_type") @db.VarChar(20)
+  pointTypeId       Int       @default(0) @map("point_type_id")
+  productId         Int       @default(0)
+  pointCategoryName String?   @map("point_category_name") @db.VarChar(30)
+  influencerPoint   Float     @default(0) @map("influencer_point") @db.Float
+  secondaryPoint    Float     @default(0) @map("secondary_point") @db.Float
+  masterPoint       Float     @default(0) @map("master_point") @db.Float
+  lastUpdatedOn     DateTime? @map("last_updated_on") @db.DateTime(0)
+  lastUpdatedBy     Int       @default(0) @map("last_updated_by")
+  lastUpdatedByName String?   @map("last_updated_by_name") @db.VarChar(30)
+  download          Int       @default(0)
+  insertFrom        String?   @map("insertFrom") @db.VarChar(30)
+  del               Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+
+  @@index([org_id, pointCategoryName, download, del], map: "org_id")
+  @@index([productId], map: "productId")
+  @@map("point_category_master")
+}
+
+model InfluencerLedger {
+  id                        Int       @id @default(autoincrement())
+  trans_id                  String?   @db.VarChar(55)
+  upiId                     String?   @db.VarChar(155)
+  org_id                    Int       @default(0)
+  dateCreated               DateTime? @map("date_created") @db.DateTime(0)
+  influencerId              Int       @default(0) @map("influencer_id")
+  influencerName            String?   @map("influencer_name") @db.VarChar(50)
+  influencer_mobile         String?   @db.VarChar(11)
+  influencer_state          String?   @db.VarChar(99)
+  influencer_district       String?   @db.VarChar(99)
+  influencer_city           String?   @db.VarChar(99)
+  ip                        String?   @db.VarChar(155)
+  ipLocation                String?   @db.VarChar(155)
+  influencer_type_id        Int       @default(0)
+  influencerType            String?   @map("influencer_type") @db.VarChar(20)
+  credit                    Float     @default(0) @db.Float
+  debit                     Float     @default(0) @db.Float
+  balance                   Float     @default(0) @db.Float
+  transactionRemark         String?   @map("transaction_remark") @db.Text
+  download                  Int       @default(0)
+  prod_name                 String?   @db.VarChar(99)
+  couponCode                String?   @map("coupon_code") @db.VarChar(100)
+  payoutStatus              String?   @db.VarChar(20)
+  payoutTransactionId       String?   @db.VarChar(100)
+  payoutUniqueRequestNumber String?   @db.VarChar(100)
+  payoutMethod              String?   @db.VarChar(10)
+  payoutBeneficiaryCode     String?   @db.VarChar(50)
+  payoutError               String?   @db.Text
+
+  @@index([dateCreated, influencerType], map: "date_created")
+  @@index([download], map: "download")
+  @@index([influencerId], map: "influencer_id")
+  @@index([org_id], map: "org_id")
+  @@index([trans_id], map: "trans_id")
+  @@index([influencer_type_id], map: "influencer_type_id")
+  @@map("influencer_ledger")
+}
+
+model CompanyContactMaster {
+  id                   Int      @id @default(autoincrement())
+  org_id               Int
+  date_created         DateTime @db.DateTime(0)
+  created_by           Int
+  company_name         String   @db.VarChar(50)
+  created_by_name      String   @db.VarChar(50)
+  contact_number       String   @db.VarChar(15)
+  contact_number_2     String   @db.VarChar(15)
+  email                String   @db.VarChar(50)
+  url                  String   @db.Text
+  address              String   @db.VarChar(200)
+  last_updated_on      DateTime @db.DateTime(0)
+  last_updated_by      Int
+  last_updated_by_name String   @db.VarChar(50)
+  iframe_url           String   @db.Text
+  facebook_url         String   @db.VarChar(255)
+  twitter_url          String   @db.VarChar(255)
+  instagram_url        String   @db.VarChar(255)
+  linkedin_url         String   @db.VarChar(255)
+  del                  Boolean  @db.Bit(1)
+
+  @@index([org_id], map: "org_id")
+  @@map("company_contact_master")
+}
+
+model SfaUser {
+  id                      Int       @id @default(autoincrement())
+  org_id                  Int       @default(0)
+  dateCreated             DateTime? @map("date_created") @db.DateTime(0)
+  createdBy               String?   @map("created_by") @db.VarChar(50)
+  createdByName           String?   @map("created_by_name") @db.VarChar(20)
+  name                    String?   @db.VarChar(50)
+  email                   String?   @db.VarChar(50)
+  accessLevel             Int?      @default(0) @map("access_level")
+  designationId           Int       @default(0) @map("designation_id")
+  designationName         String?   @map("designation_name") @db.VarChar(50)
+  userType                String?   @map("user_type") @db.VarChar(50)
+  branchCode              String?   @map("branch_code") @db.VarChar(50)
+  username                String?   @db.VarChar(50)
+  password                String?   @db.VarChar(100)
+  contact01               String?   @map("contact_01") @db.VarChar(20)
+  contact02               String?   @map("contact_02") @db.VarChar(20)
+  paytmMobileno           String?   @map("paytm_mobileno") @db.VarChar(20)
+  employeeId              String?   @map("employee_id") @db.VarChar(20)
+  dateOfJoining           DateTime? @map("date_of_joining") @db.Date
+  address                 String?   @db.VarChar(150)
+  stateName               String?   @map("state_name") @db.VarChar(100)
+  region                  String?   @db.VarChar(50)
+  workingStateName        String?   @map("working_state_name") @db.LongText
+  workingDistrictName     String?   @map("working_district_name") @db.Text
+  districtName            String?   @map("district_name") @db.VarChar(100)
+  pincode                 String?   @db.VarChar(20)
+  city                    String?   @db.VarChar(20)
+  area                    String?   @db.VarChar(20)
+  weeklyOff               String?   @map("weekly_off") @db.VarChar(20)
+  image                   String?   @db.VarChar(224)
+  status                  String?   @db.VarChar(20)
+  userToken               String?   @map("user_token") @db.Text
+  uniqueToken             String?   @map("unique_token") @db.VarChar(15)
+  fcmToken                String?   @map("fcm_token") @db.VarChar(255)
+  brand                   String?   @db.Text
+  lastUpdatedBy           String?   @map("last_updated_by") @db.VarChar(50)
+  lastUpdatedByName       String?   @map("last_updated_by_name") @db.VarChar(50)
+  lastUpdatedOn           DateTime? @map("last_updated_on") @db.DateTime(0)
+  firstLogin              DateTime? @map("first_login") @db.DateTime(0)
+  latestLogin             DateTime? @map("latest_login") @db.DateTime(0)
+  appVersion              String?   @map("app_version") @db.VarChar(50)
+  deviceUniqueId          String?   @map("device_unique_id") @db.VarChar(150)
+  deviceInfo              String?   @map("device_info") @db.VarChar(150)
+  testUserFlag            Boolean   @default(dbgenerated("b'0'")) @map("test_user_flag") @db.Bit(1)
+  orderType               String?   @map("order_type") @db.VarChar(50)
+  thirdPartyDisable       Boolean   @default(dbgenerated("b'0'")) @map("third_party_disable") @db.Bit(1)
+  thirdPartyApp           String?   @map("third_party_app") @db.VarChar(100)
+  cameraFlag              Int       @default(0) @map("camera_flag")
+  notificationFlag        Int       @default(0) @map("notification_flag")
+  assignUnit              Int       @default(0) @map("assign_unit")
+  assignCompany           Int       @default(0) @map("assign_company")
+  companyDispatchType     String?   @map("company_dispatch_type") @db.VarChar(100)
+  warehouseId             Int       @default(0) @map("warehouse_id")
+  lat                     String?   @db.VarChar(100)
+  lng                     String?   @db.VarChar(100)
+  gpsAddress              String?   @map("gps_address") @db.VarChar(120)
+  download                Int       @default(0)
+  del                     Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+  dateOfBirth             DateTime? @map("date_of_birth") @db.Date
+  dateOfWedding           String?   @map("date_of_wedding") @db.VarChar(50)
+  influencerApprovalLevel String?   @map("influencer_approval_level") @db.VarChar(100)
+  forceLogout             Int       @default(0) @map("force_logout")
+
+  @@index([accessLevel], map: "access_level")
+  @@index([download], map: "download")
+  @@index([orderType], map: "order_type")
+  @@index([org_id, userType, contact01], map: "org_id")
+  @@index([del, stateName], map: "state_name")
+  @@index([status], map: "status")
+  @@index([weeklyOff], map: "weekly_off")
+  @@map("sfa_user")
+}
+
+model Role {
+  id            Int      @id @default(autoincrement())
+  org_id        Int
+  createdBy     Int      @map("created_by")
+  createdByName String   @map("created_by_name") @db.VarChar(100)
+  roleName      String   @map("role_name") @db.VarChar(255)
+  roleType      Int      @map("role_type")
+  userType      String   @map("user_type") @db.VarChar(20)
+  createdAt     DateTime @map("created_at") @db.DateTime(0)
+  del           Boolean  @db.Bit(1)
+
+  @@index([org_id], map: "org_id")
+  @@map("roles")
+}
+
+model CompanyMaster {
+  id                                 Int      @id @default(autoincrement())
+  dateCreated                        DateTime @map("date_created") @db.DateTime(0)
+  companyId                          Int      @map("company_id")
+  companyName                        String   @map("company_name") @db.VarChar(120)
+  logo                               String   @db.VarChar(255)
+  status                             Int
+  appId                              String   @map("app_id") @db.VarChar(255)
+  app_id_new                         String   @db.VarChar(255)
+  del                                Boolean
+  appOnesignalId                     String   @map("app_onesignal_id") @db.VarChar(255)
+  appOnesignalKey                    String   @map("app_onesignal_key") @db.VarChar(255)
+  sfa                                Int
+  dms                                Int
+  loyalty                            Int
+  service                            Int
+  dispatch                           Int
+  homePageSfa                        String   @map("home_page_sfa") @db.VarChar(200)
+  homePageDms                        String   @map("home_page_dms") @db.VarChar(200)
+  homePageLoyalty                    String   @map("home_page_loyalty") @db.VarChar(200)
+  homePageService                    String   @map("home_page_service") @db.VarChar(200)
+  homePageDispatch                   String   @map("home_page_dispatch") @db.VarChar(200)
+  whatsappEnable                     Int      @map("whatsapp_enable")
+  whatsappCenteralisedEnable         Int      @map("whatsapp_centeralised_enable")
+  primaryDistEdit                    Int      @map("primary_dist_edit")
+  payoutDailyTransactionLimit        Int      @default(100000) @map("payout_daily_transaction_limit")
+  payoutPerTransactionLimit          Int      @default(100000) @map("payout_per_transaction_limit")
+  payoutOtpRequiredAmount            Int      @default(100000) @map("payout_otp_required_amount")
+  payoutTransactionMobile            String   @map("payout_transaction_mobile") @db.VarChar(100)
+  clientId                           String   @map("client_id") @db.VarChar(100)
+  clientSecret                       String   @map("client_secret") @db.VarChar(255)
+  partyInactiveMonth                 String   @map("party_inactive_month") @db.VarChar(255)
+  payout                             Int
+  scanningSubTypeWise                Int      @map("scanning_sub_type_wise")
+  gift_list_sub_type_wise            Int
+  influencerRegistrationAutoApproval Int      @map("influencer_registration_auto_approval")
+  lived                              Int
+  dmsKey                             String   @unique(map: "dms_key") @map("dms_key") @db.VarChar(200)
+  qrGenration                        Int      @map("qr_genration")
+  secondaryNetworkLoyalty            Int      @map("secondary_network_loyalty")
+  orderPlace                         Int      @map("order_place")
+  expType                            Int      @map("exp_type")
+  itemImage                          Int      @map("item_image")
+  quotesFlag                         Int      @map("quotes_flag")
+  assignTemplate                     String   @map("assign_template") @db.VarChar(255)
+  dmsLedgerApi                       Int      @map("dms_ledger_api")
+  dmsLedgerApiUrl                    String   @map("dms_ledger_api_url") @db.VarChar(150)
+  dealerSignup                       Int      @map("dealer_signup") @db.TinyInt
+  enquirySfa                         Int      @map("enquiry_sfa")
+  enquiryDms                         Int      @map("enquiry_dms")
+  partyDeactive                      Int      @map("party_deactive")
+  resetDevice                        Int      @map("reset_device")
+  influencerApproval                 Int      @map("influencer_approval")
+  influencerApprovalLevel            String   @map("influencer_approval_level") @db.VarChar(255)
+  authenticity                       Int
+  influencerlistApp                  Int      @map("influencerlist_app")
+  redeemRequestAccept                Int      @map("redeem_request_accept")
+  dataAssigning                      Int      @map("data_assigning")
+  brandAuditSenior                   Int      @map("brand_audit_senior")
+  qr_printing                        Int
+  point_earning_type                 Int      @default(1)
+  scanningGeoLoaction                Int      @map("scanning_geo_loaction")
+  uploadRedeemReq                    Int      @map("upload_redeem_req")
+  otpApi                             Int      @default(1) @map("otp_api")
+  addressAutofetch                   Int      @map("address_autofetch")
+  redeemptionPrefrence               Int      @map("redeemption_prefrence")
+  netPrice                           Int      @map("net_price")
+  additionalDiscount                 Int      @map("additional_discount")
+  influencerResetDevice              Int      @map("influencer_reset_device")
+  couponLength                       Int      @map("coupon_length")
+  stateWiseListing                   Int      @map("state_wise_listing")
+  qrGenerateEnable                   Int      @default(1) @map("qr_generate_enable")
+  influencerChekin                   Int      @map("influencer_chekin")
+  catImg                             Int      @default(0) @map("cat_img")
+  enqShowAll                         Int      @default(0) @map("enq_show_all")
+  couponCountLimit                   Int      @default(0) @map("coupon_count_limit")
+  manual_coupon_point                Boolean  @default(false)
+  badge_scheme                       Int
+  qr_visible                         Int      @default(0) @db.TinyInt
+  app_banner_sub_type_wise           Int
+
+  @@index([appId], map: "app_id")
+  @@index([companyId, companyName, status, appId, del, clientId, lived], map: "company_id")
+  @@index([del], map: "del")
+  @@index([resetDevice, influencerApproval, authenticity, influencerlistApp, redeemRequestAccept, dataAssigning, brandAuditSenior, qr_printing, point_earning_type], map: "reset_device")
+  @@index([scanningGeoLoaction, uploadRedeemReq], map: "scanning_geo_loaction")
+  @@index([status], map: "status")
+  @@map("company_master")
+}
+
+model AllErrorCodeMsg {
+  id           Int    @id @default(autoincrement())
+  error_code   Int
+  error_mesage String @db.VarChar(50)
+
+  @@map("all_error_code_msg")
+}
+
+model AssignDesignationModule {
+  id                 Int       @id @default(autoincrement())
+  org_id             Int       @default(0)
+  date_created       DateTime? @db.DateTime(0)
+  sfa_designation_id Int       @default(0)
+  module_id          Int       @default(0)
+  module_name        String?   @db.VarChar(200)
+  add                String?   @db.VarChar(10)
+  view               String?   @db.VarChar(10)
+  edit               String?   @db.VarChar(10)
+  import             String?   @db.VarChar(10)
+  export             String?   @db.VarChar(10)
+  delete             String?   @db.VarChar(10)
+  approval           String?   @db.VarChar(10)
+  last_updated_by    Int       @default(0)
+  last_updated_name  String?   @db.VarChar(50)
+  last_updated       DateTime? @db.DateTime(0)
+  del                Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+
+  @@index([sfa_designation_id], map: "user_id")
+  @@index([org_id], map: "org_id")
+  @@map("assign_designation_module")
+}
+
+model ContractHeader {
+  id                      Int       @id @default(autoincrement())
+  date_created            DateTime? @db.DateTime(0)
+  created_by_id           Int       @default(0)
+  created_by_name         String?   @db.VarChar(100)
+  module_id               Int       @default(0)
+  module_name             String?   @db.VarChar(30)
+  headerType              String?   @db.VarChar(55)
+  header_name             String?   @db.VarChar(100)
+  prismaColName           String?   @db.VarChar(55)
+  header_width            String?   @db.VarChar(10)
+  header_encoded_name     String?   @db.VarChar(100)
+  header_tbl_col_name     String?   @db.VarChar(100)
+  colDataType             String?   @db.VarChar(55)
+  colFilterType           String?   @db.VarChar(55)
+  default_sequence_number Int       @default(0)
+  is_fixed                Int       @default(0)
+  show_for_type           String?   @db.VarChar(25)
+  vendor_header_hide      Int       @default(0)
+  last_updated_date       DateTime  @default(now()) @db.Timestamp(0)
+  last_updated_by_id      Int       @default(0)
+  last_updated_by_name    String?   @db.VarChar(100)
+  del                     Int       @default(0)
+
+  @@index([del], map: "del")
+  @@index([module_id], map: "module_id")
+  @@map("contract_header")
+}
+
+model ContractHeaderSetting {
+  id                  Int      @id @default(autoincrement())
+  date_created        DateTime @db.DateTime(0)
+  created_by_name     String   @db.VarChar(100)
+  created_by_id       Int
+  org_id              Int
+  module_id           Int
+  header_id           Int
+  header_name         String   @db.VarChar(100)
+  header_encoded_name String   @db.VarChar(100)
+  sequence_number     Int
+  last_updated_date   DateTime @default(now()) @db.Timestamp(0)
+  del                 Int
+
+  @@map("contract_header_setting")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model DevelopementMode {
+  id                     Int @id @default(autoincrement())
+  developement_mode      Int
+  developement_mode_temp Int
+
+  @@map("developement_mode")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model DistributionNetwork {
+  id                Int      @id @default(autoincrement())
+  org_id            Int
+  date_created      DateTime @db.DateTime(0)
+  created_by        Int
+  created_by_name   String   @db.VarChar(40)
+  type              Int
+  module_name       String   @db.VarChar(300)
+  distribution_type String   @db.VarChar(30)
+  checkin           Boolean  @db.Bit(1)
+  order_by          Int
+  company_name_flag Int
+  scan_limit        Int
+  loyalty_base      Int
+  limit_type        String   @db.VarChar(100)
+  del               Boolean  @db.Bit(1)
+  minimum_balance   Int      @default(0)
+
+  @@index([type], map: "type")
+  @@map("distribution_network")
+}
+
+model JwtToken {
+  id            Int       @id @default(autoincrement())
+  date_created  DateTime? @db.DateTime(0)
+  expiry_date   DateTime? @db.DateTime(0)
+  custom_expiry Int       @default(0)
+  platform      String?   @db.VarChar(10)
+  token         String?   @db.Text
+  user_id       Int       @default(0)
+  user_type     String?   @db.VarChar(100)
+
+  @@map("jwt_token")
+}
+
+model master_sub_category {
+  id                  Int      @id @default(autoincrement())
+  org_id              Int
+  date_created        DateTime @db.Date
+  created_by          Int
+  created_by_name     String   @db.VarChar(50)
+  master_category_id  Int
+  sub_category_name   String   @db.VarChar(150)
+  category_group      String   @db.VarChar(100)
+  slug                String   @db.Text
+  insertFrom          String   @db.VarChar(50)
+  last_update_by      Int
+  last_update_date    DateTime @db.DateTime(0)
+  status              Int
+  image               String   @db.Text
+  last_update_by_name String   @db.VarChar(200)
+  del                 Boolean  @db.Bit(1)
+
+  @@index([master_category_id], map: "master_category_id")
+  @@index([sub_category_name], map: "sub_category_name")
+}
+
+model ModuleMaster {
+  id              Int     @id @default(autoincrement())
+  module_name     String? @db.VarChar(200)
+  department_name String? @db.VarChar(255)
+  add             String  @default("0") @db.VarChar(10)
+  view            String  @default("0") @db.VarChar(10)
+  edit            String  @default("0") @db.VarChar(10)
+  delete          String  @default("0") @db.VarChar(10)
+  import          String  @default("0") @db.VarChar(10)
+  export          String  @default("0") @db.VarChar(10)
+  approval        String  @default("disable") @db.VarChar(10)
+  del             Boolean @default(dbgenerated("b'0'")) @db.Bit(1)
+
+  @@map("module_master")
+}
+
+model OfferCouponHistory {
+  id                  Int       @id @default(autoincrement())
+  org_id              Int       @default(0)
+  date_created        DateTime? @db.DateTime(0)
+  created_by          Int       @default(0)
+  created_by_name     String?   @db.VarChar(50)
+  point_category_id   Int       @default(0)
+  point_category_name String?   @db.VarChar(100)
+  product_id          Int       @default(0)
+  product_detail      String?   @db.Text
+  total_coupon        Int       @default(0)
+  coupon_type         String?   @db.VarChar(50)
+  remarks             String?   @db.Text
+  box_type            Int       @default(0)
+  paper_size          String?   @db.VarChar(100)
+  template_id         Int       @default(0)
+  del                 Boolean   @default(dbgenerated("b'0'")) @db.Bit(1)
+  deleted_date        DateTime? @db.DateTime(0)
+  deleted_by          String?   @db.VarChar(50)
+
+  @@map("offer_coupon_history")
+}
+
+model QrTemplate {
+  id              Int       @id @default(autoincrement())
+  date_created    DateTime? @db.DateTime(0)
+  created_by_id   Int       @default(0)
+  created_by_name String?   @db.VarChar(50)
+  size            String?   @db.VarChar(50)
+  temp_image      String?   @db.VarChar(200)
+  del             Int       @default(0)
+
+  @@map("qr_template")
+}
+
+model sfa_asm_assign {
+  id     Int     @id @default(autoincrement())
+  org_id Int
+  asm_id Int
+  rsm_id Int
+  del    Boolean @db.Bit(1)
+
+  @@index([org_id], map: "org_id")
+  @@index([asm_id, del, rsm_id], map: "rsm_id")
+}
+
+model SfaSystemUserAssign {
+  id             Int      @id @default(autoincrement())
+  org_id         Int
+  date_created   DateTime @db.Date
+  system_user_id Int
+  assigned_user  Int
+  del            Boolean  @db.Bit(1)
+
+  @@index([org_id], map: "org_id")
+  @@index([system_user_id, del, assigned_user], map: "rsm_id")
+  @@map("sfa_system_user_assign")
+}
+
+model SystemActivityLog {
+  id              Int      @id @default(autoincrement())
+  org_id          Int
+  date_created    DateTime @db.DateTime(0)
+  created_by      Int
+  created_by_name String   @db.VarChar(100)
+  action          String   @db.Text
+  table           String   @db.VarChar(200)
+  table_id        Int
+
+  @@map("system_activity_log")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model AllAppErrorLog {
+  id           Int
+  org_id       Int
+  date_created DateTime @db.DateTime(0)
+  app_token    String   @db.Text
+  web_token    String   @db.Text
+  payload      String   @db.Text
+  error_code   String   @db.VarChar(50)
+  error_msg    String   @db.Text
+  error_path   String   @db.VarChar(255)
+
+  @@map("all_app_error_log")
+  @@ignore
+}
+
+model all_app_login_logs {
+  id           Int      @id
+  org_id       Int
+  date_created DateTime @db.DateTime(0)
+  user_id      Int
+  login_type   String   @db.VarChar(25)
+
+  @@index([org_id], map: "org_id")
+  @@index([user_id], map: "user_id")
+}
+
+model api_logs {
+  id           Int      @id @default(autoincrement())
+  date_created DateTime @db.DateTime(0)
+  api_name     String   @db.VarChar(255)
+  responseMsg  String   @db.Text
+  table_id     Int
+  del          Boolean? @default(false)
+}
+
+model blocked_ip {
+  id           Int      @id @default(autoincrement())
+  date_created DateTime @db.DateTime(0)
+  ip           String   @db.VarChar(100)
+  del          Int
+}
+
+model cronLogs {
+  id          Int      @id @default(autoincrement())
+  org_id      Int
+  dateCreated DateTime @db.DateTime(0)
+  createdBy   Int
+  moduleName  String   @db.VarChar(50)
+  apiName     String   @db.VarChar(50)
+  activitType String   @db.VarChar(50)
+  errorType   String   @db.VarChar(300)
+  beforeJson  String   @db.Text
+  afterJson   String   @db.Text
+  del         Int
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model customer_category_master {
+  id                   Int
+  org_id               Int
+  date_created         DateTime @db.DateTime(0)
+  created_by           Int
+  created_by_name      String   @db.VarChar(50)
+  customer_type        Int
+  range_start          Float
+  range_end            Float
+  title                String   @db.VarChar(50)
+  branding_budget      Float    @db.Float
+  last_updated_on      DateTime @db.DateTime(0)
+  last_updated_by      Int
+  last_updated_by_name String   @db.VarChar(30)
+  del                  Boolean  @db.Bit(1)
+
+  @@ignore
+}
+
+model downloader_handler {
+  id         Int      @id @default(autoincrement())
+  apiPath    String   @db.VarChar(255)
+  tablename  String   @db.VarChar(50)
+  created_at DateTime @db.DateTime(0)
+  created_by Int
+  org_id     Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model form_builder_fields {
+  id                    Int      @id @default(autoincrement())
+  date_created          DateTime @db.DateTime(0)
+  org_id                Int
+  module_name           String   @db.VarChar(100)
+  table_name            String   @db.VarChar(100)
+  field_label           String   @db.VarChar(100)
+  field_type            String   @db.VarChar(100)
+  is_mandate            Int      @db.TinyInt
+  dropdown_option       String   @db.VarChar(100)
+  field_min_length      String   @db.VarChar(100)
+  field_max_length      String   @db.VarChar(100)
+  field_placeholder     String   @db.VarChar(100)
+  field_text_type       String   @db.VarChar(100)
+  pattern_validation    String   @db.VarChar(100)
+  dependent_flag        Int      @db.TinyInt
+  sub_dependent_flag    Int      @db.TinyInt
+  dependent_field_name  String   @db.VarChar(100)
+  dependent_field_value String   @db.VarChar(200)
+  dependent_field_id    Int
+  field_for             String   @db.VarChar(30)
+  plugin_url            String   @db.VarChar(255)
+  del                   Int
+
+  @@index([dependent_field_name], map: "dependent_field_name")
+  @@index([dependent_flag, sub_dependent_flag, dependent_field_id, field_for, del], map: "dependent_flag")
+  @@index([org_id], map: "org_id")
+  @@index([sub_dependent_flag], map: "sub_dependent_flag")
+  @@index([table_name], map: "table_name")
+}
+
+model form_builder_values {
+  id                Int      @id @default(autoincrement())
+  date_created      DateTime @db.DateTime(0)
+  field_id          Int
+  field_name        String   @db.VarChar(255)
+  value             String   @db.Text
+  field_placeholder String   @db.VarChar(70)
+  table_name        String   @db.VarChar(100)
+  table_id          Int
+  dependent         Int
+  del               Int      @db.TinyInt
+
+  @@index([del], map: "del")
+  @@index([field_id], map: "field_id")
+  @@index([field_name], map: "field_name")
+  @@index([id], map: "id")
+  @@index([table_id], map: "table_id")
+  @@index([table_name, table_id, dependent], map: "table_name")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model logoutHandler {
+  id          Int
+  org_id      Int
+  dateCreated DateTime @db.DateTime(0)
+  createdBy   Int
+  updatedDate DateTime @db.DateTime(0)
+  updatedBy   Int
+  logoutType  String   @db.VarChar(20)
+  typeName    String   @db.VarChar(20)
+  typeId      Int?
+  totalIds    String   @db.LongText
+  completeIds String   @db.LongText
+  pendingIds  String   @db.LongText
+  del         Int
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model project_run_log {
+  id           Int
+  org_id       Int
+  date_created DateTime @db.DateTime(0)
+  server       String   @db.Text
+
+  @@ignore
+}
+
+model ProjectUrl {
+  id                        Int     @id @default(autoincrement())
+  uploadDynamicUrl          String? @db.VarChar(155)
+  uploadDynamicUrlWithHttps String? @db.VarChar(255)
+  baseUrl                   String? @db.VarChar(155)
+  qrUrl                     String? @db.VarChar(155)
+  del                       Int     @default(0)
+
+  @@map("project_url")
+}
+
+model SsStockLedger {
+  id                 Int       @id @default(autoincrement())
+  date_created       DateTime? @db.DateTime(0)
+  influencer_id      Int       @default(0)
+  influencer_name    String?   @db.VarChar(55)
+  influencer_mobile  String?   @db.VarChar(11)
+  influencer_type    Int?      @default(0)
+  transfer_to_id     Int       @default(0)
+  transfer_to_name   String?   @db.VarChar(55)
+  transfer_to_mobile String?   @db.VarChar(11)
+  transfer_to_type   Int?      @default(0)
+  prod_name          String?   @db.VarChar(99)
+  stck_txn_rmrk      String?   @db.VarChar(99)
+  coupon_code        String?   @db.VarChar(55)
+  ledger_type        String?   @db.VarChar(21)
+
+  @@index([coupon_code], map: "coupon_code")
+  @@index([influencer_id], map: "influencer_id")
+  @@index([ledger_type], map: "ledger_type")
+  @@index([transfer_to_id], map: "transfer_to_id")
+  @@index([influencer_type], map: "influencer_type")
+  @@index([transfer_to_type], map: "transfer_to_type")
+  @@map("ss_stock_ledger")
+}
+
+model QrScanOffer {
+  id             Int       @id @default(autoincrement())
+  date_created   DateTime? @db.DateTime(0)
+  bg             String?   @db.VarChar(155)
+  prod_id        Int       @default(0)
+  prod_name      String?   @db.VarChar(99)
+  sub_title      String?   @db.VarChar(255)
+  date_value     String    @db.VarChar(99)
+  qr_scan_target Int       @default(0)
+  cash_reward    String?   @db.VarChar(55)
+  del            Int       @default(0) @db.TinyInt
+
+  @@index([del], map: "del")
+  @@index([prod_id], map: "prod_id")
+  @@map("qr_scan_offer")
+}
+
+model InfToInfAssign {
+  id              Int      @id @default(autoincrement())
+  dateCreated     DateTime @default(now()) @db.Timestamp(0)
+  infId           Int      @default(0)
+  infType         Int      @default(0)
+  assignedInfId   Int      @default(0)
+  assignedInfType Int      @default(0)
+  del             Int      @default(0)
+
+  @@index([assignedInfId], map: "assignedInfId")
+  @@index([assignedInfType], map: "assignedInfType")
+  @@index([del], map: "del")
+  @@index([infId], map: "infId")
+  @@index([infType], map: "infType")
+  @@map("inf_to_inf_assign")
+}
+
+model PayoutIdempotency {
+  id            Int       @id @default(autoincrement())
+  couponCode    String    @unique(map: "payout_idempotency_coupon_code_key") @map("coupon_code") @db.VarChar(155)
+  influencerId  Int       @default(0) @map("influencer_id")
+  upiId         String?   @map("upi_id") @db.VarChar(155)
+  amount        Float     @default(0) @db.Float
+  status        String?   @db.VarChar(55)
+  transactionId String?   @map("transaction_id") @db.VarChar(155)
+  response      String?   @db.Text
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  expiresAt     DateTime? @map("expires_at") @db.DateTime(0)
+
+  @@index([couponCode], map: "coupon_code_idx")
+  @@index([createdAt], map: "created_at_idx")
+  @@index([influencerId], map: "influencer_id_idx")
+  @@index([status], map: "status_idx")
+  @@map("payoutIdempotency")
+}
+
+model upiVerificationLog {
+  id           Int     @id @default(autoincrement())
+  influencerId Int     @default(0)
+  upiId        String? @db.VarChar(155)
+  fullName     String? @db.VarChar(155)
+  message      String? @db.VarChar(255)
+  rawResponse  String? @db.Text
+  status       String? @db.VarChar(55)
+
+  @@index([influencerId], map: "influencerId")
+  @@index([status], map: "status")
+}
